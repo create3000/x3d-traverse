@@ -208,8 +208,14 @@ class Traverse
 
             hierarchy .push ("externprotos");
 
-            for (const [, externproto] of externprotos .entries ())
+            for (const [i, externproto] of externprotos .entries ())
+            {
+               hierarchy .push (i);
+
                yield* this .#findInNode (externproto, objects, flags, hierarchy, seen);
+
+               hierarchy .pop ();
+            }
 
             hierarchy .pop ();
          }
