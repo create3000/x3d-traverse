@@ -205,24 +205,16 @@ class Traverse
          {
             case X3D .X3DConstants .SFNode:
             {
-               switch (field .getAccessType ())
-               {
-                  case X3D .X3DConstants .inputOnly:
-                  case X3D .X3DConstants .outputOnly:
-                     continue;
-               }
+               if (!field .isInitializable ())
+                  continue;
 
                yield* this .#traverseNode (field .getValue (), flags, seen);
                break;
             }
             case X3D .X3DConstants .MFNode:
             {
-               switch (field .getAccessType ())
-               {
-                  case X3D .X3DConstants .inputOnly:
-                  case X3D .X3DConstants .outputOnly:
-                     continue;
-               }
+               if (!field .isInitializable ())
+                  continue;
 
                yield* this .#traverseNodes (field, flags, seen);
                break;
@@ -437,12 +429,8 @@ class Traverse
          {
             case X3D .X3DConstants .SFNode:
             {
-               switch (field .getAccessType ())
-               {
-                  case X3D .X3DConstants .inputOnly:
-                  case X3D .X3DConstants .outputOnly:
-                     continue;
-               }
+               if (!field .isInitializable ())
+                  continue;
 
                hierarchy .push (field .getName ());
 
@@ -460,12 +448,8 @@ class Traverse
             }
             case X3D .X3DConstants .MFNode:
             {
-               switch (field .getAccessType ())
-               {
-                  case X3D .X3DConstants .inputOnly:
-                  case X3D .X3DConstants .outputOnly:
-                     continue;
-               }
+               if (!field .isInitializable ())
+                  continue;
 
                hierarchy .push (field .getName ());
 
