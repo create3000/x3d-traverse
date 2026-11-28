@@ -160,6 +160,13 @@ class Traverse
    {
       for (const field of fields)
       {
+         switch (field .getAccessType ())
+         {
+            case X3D .X3DConstants .inputOnly:
+            case X3D .X3DConstants .outputOnly:
+               continue;
+         }
+
          switch (field .getType ())
          {
             case X3D .X3DConstants .SFNode:
@@ -378,22 +385,40 @@ class Traverse
    {
       for (const field of fields)
       {
-         hierarchy .push (field .getName ());
-
-         if (objects .has (field))
+         switch (field .getAccessType ())
          {
-            yield hierarchy .slice ();
+            case X3D .X3DConstants .inputOnly:
+            case X3D .X3DConstants .outputOnly:
+               continue;
          }
-         else
+
+         switch (field .getType ())
          {
-            switch (field .getType ())
+            case X3D .X3DConstants .SFNode:
             {
-               case X3D .X3DConstants .SFNode:
+               hierarchy .push (field .getName ());
+
+               if (objects .has (field))
+               {
+                  yield hierarchy .slice ();
+               }
+               else
                {
                   yield* this .#findInNode (field .getValue (), objects, flags, hierarchy, seen);
-                  break;
                }
-               case X3D .X3DConstants .MFNode:
+
+               hierarchy .pop ();
+               break;
+            }
+            case X3D .X3DConstants .MFNode:
+            {
+               hierarchy .push (field .getName ());
+
+               if (objects .has (field))
+               {
+                  yield hierarchy .slice ();
+               }
+               else
                {
                   for (const [i, node] of field .entries ())
                   {
@@ -403,15 +428,14 @@ class Traverse
 
                      hierarchy .pop ();
                   }
-
-                  break;
                }
-               default:
-                  break;
-            }
-         }
 
-         hierarchy .pop ();
+               hierarchy .pop ();
+               break;
+            }
+            default:
+               break;
+         }
       }
    }
 }
