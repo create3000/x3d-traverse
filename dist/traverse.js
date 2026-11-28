@@ -201,22 +201,29 @@ class Traverse
    {
       for (const field of fields)
       {
-         switch (field .getAccessType ())
-         {
-            case X3D .X3DConstants .inputOnly:
-            case X3D .X3DConstants .outputOnly:
-               continue;
-         }
-
          switch (field .getType ())
          {
             case X3D .X3DConstants .SFNode:
             {
+               switch (field .getAccessType ())
+               {
+                  case X3D .X3DConstants .inputOnly:
+                  case X3D .X3DConstants .outputOnly:
+                     continue;
+               }
+
                yield* this .#traverseNode (field .getValue (), flags, seen);
                break;
             }
             case X3D .X3DConstants .MFNode:
             {
+               switch (field .getAccessType ())
+               {
+                  case X3D .X3DConstants .inputOnly:
+                  case X3D .X3DConstants .outputOnly:
+                     continue;
+               }
+
                yield* this .#traverseNodes (field, flags, seen);
                break;
             }
@@ -426,17 +433,17 @@ class Traverse
    {
       for (const field of fields)
       {
-         switch (field .getAccessType ())
-         {
-            case X3D .X3DConstants .inputOnly:
-            case X3D .X3DConstants .outputOnly:
-               continue;
-         }
-
          switch (field .getType ())
          {
             case X3D .X3DConstants .SFNode:
             {
+               switch (field .getAccessType ())
+               {
+                  case X3D .X3DConstants .inputOnly:
+                  case X3D .X3DConstants .outputOnly:
+                     continue;
+               }
+
                hierarchy .push (field .getName ());
 
                if (objects .has (field))
@@ -453,6 +460,13 @@ class Traverse
             }
             case X3D .X3DConstants .MFNode:
             {
+               switch (field .getAccessType ())
+               {
+                  case X3D .X3DConstants .inputOnly:
+                  case X3D .X3DConstants .outputOnly:
+                     continue;
+               }
+
                hierarchy .push (field .getName ());
 
                if (objects .has (field))
