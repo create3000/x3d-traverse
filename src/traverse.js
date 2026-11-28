@@ -83,72 +83,59 @@ class Traverse
 
       seen .add (node);
 
-      const importedNodeInstance = X3D .X3DImportedNodeInstance && (node instanceof X3D .X3DImportedNodeInstance);
-
-      if (!importedNodeInstance || flags & this .IMPORTED_NODE_INSTANCES)
+      if (!(node instanceof X3D .X3DImportedNodeInstance) || flags & this .IMPORTED_NODE_INSTANCES)
       {
          yield* this .#traverseFields (node .getUserDefinedFields (), flags, seen);
          yield* this .#traverseFields (node .getPredefinedFields (),  flags, seen);
       }
 
-      const type = node .getType ();
-
-      for (let t = type .length - 1; t >= 0; -- t)
+      switch (node .getType () .at (-1))
       {
-         switch (type [t])
+         case X3D .X3DConstants .X3DExternProtoDeclaration:
          {
-            case X3D .X3DConstants .X3DExternProtoDeclaration:
+            if (flags & this .EXTERNPROTO_DECLARATION_SCENE)
             {
-               if (flags & this .EXTERNPROTO_DECLARATION_SCENE)
-               {
-                  yield* this .#traverseScene (node .getInternalScene (), flags, seen);
-               }
+               yield* this .#traverseScene (node .getInternalScene (), flags, seen);
+            }
 
-               break;
-            }
-            case X3D .X3DConstants .X3DProtoDeclaration:
-            {
-               if (flags & Traverse .PROTO_DECLARATION_BODY)
-               {
-                  yield* this .#traverseScene (node .getBody (), flags, seen);
-               }
-
-               break;
-            }
-            case X3D .X3DConstants .X3DPrototypeInstance:
-            {
-               if (flags & Traverse .PROTOTYPE_INSTANCES)
-               {
-                  yield* this .#traverseScene (node .getBody (), flags, seen);
-               }
-
-               break;
-            }
-            case X3D .X3DConstants .Inline:
-            {
-               if (flags & this .INLINE_SCENE)
-               {
-                  yield* this .#traverseScene (node .getInternalScene (), flags, seen);
-               }
-
-               break;
-            }
-            case X3D .X3DConstants .InlineGeometry:
-            {
-               if (flags & this .INLINE_GEOMETRY_SCENE)
-               {
-                  yield* this .#traverseScene (node .getInternalScene (), flags, seen);
-               }
-
-               break;
-            }
-            default:
-            {
-               continue;
-            }
+            break;
          }
+         case X3D .X3DConstants .X3DProtoDeclaration:
+         {
+            if (flags & Traverse .PROTO_DECLARATION_BODY)
+            {
+               yield* this .#traverseScene (node .getBody (), flags, seen);
+            }
 
-         break;
+            break;
+         }
+         case X3D .X3DConstants .X3DPrototypeInstance:
+         {
+            if (flags & Traverse .PROTOTYPE_INSTANCES)
+            {
+               yield* this .#traverseScene (node .getBody (), flags, seen);
+            }
+
+            break;
+         }
+         case X3D .X3DConstants .Inline:
+         {
+            if (flags & this .INLINE_SCENE)
+            {
+               yield* this .#traverseScene (node .getInternalScene (), flags, seen);
+            }
+
+            break;
+         }
+         case X3D .X3DConstants .InlineGeometry:
+         {
+            if (flags & this .INLINE_GEOMETRY_SCENE)
+            {
+               yield* this .#traverseScene (node .getInternalScene (), flags, seen);
+            }
+
+            break;
+         }
       }
 
       yield node instanceof X3D .X3DNode
@@ -221,8 +208,14 @@ class Traverse
 
             hierarchy .push ("externprotos");
 
-            for (const [, externproto] of externprotos .entries ())
+            for (const [i, externproto] of externprotos .entries ())
+            {
+               hierarchy .push (i);
+
                yield* this .#findInNode (externproto, objects, flags, hierarchy, seen);
+
+               hierarchy .pop ();
+            }
 
             hierarchy .pop ();
          }
@@ -318,60 +311,51 @@ class Traverse
       }
       else
       {
-         if (!node .getType () .includes (X3D .X3DConstants .X3DExternProtoDeclaration))
+         if (!(node instanceof X3D .X3DExternProtoDeclaration))
          {
-            const importedNodeInstance = X3D .X3DImportedNodeInstance && (node instanceof X3D .X3DImportedNodeInstance);
-
-            if (!importedNodeInstance || flags & this .IMPORTED_NODE_INSTANCES)
+            if (!(node instanceof X3D .X3DImportedNodeInstance) || flags & this .IMPORTED_NODE_INSTANCES)
             {
                yield* this .#findInFields (node .getUserDefinedFields (), objects, flags, hierarchy, seen);
                yield* this .#findInFields (node .getPredefinedFields (),  objects, flags, hierarchy, seen);
             }
          }
 
-         const type = node .getType ();
-
-         for (let t = type .length - 1; t >= 0; -- t)
+         switch (node .getType () .at (-1))
          {
-            switch (type [t])
+            case X3D .X3DConstants .X3DExternProtoDeclaration:
             {
-               case X3D .X3DConstants .X3DExternProtoDeclaration:
-               {
-                  if (flags & this .EXTERNPROTO_DECLARATION_SCENE)
-                     yield* this .#findInScene (node .getInternalScene (), objects, flags, hierarchy, seen);
+               if (flags & this .EXTERNPROTO_DECLARATION_SCENE)
+                  yield* this .#findInScene (node .getInternalScene (), objects, flags, hierarchy, seen);
 
-                  break;
-               }
-               case X3D .X3DConstants .X3DProtoDeclaration:
-               {
-                  if (flags & this .PROTO_DECLARATION_BODY)
-                     yield* this .#findInScene (node .getBody (), objects, flags, hierarchy, seen);
+               break;
+            }
+            case X3D .X3DConstants .X3DProtoDeclaration:
+            {
+               if (flags & this .PROTO_DECLARATION_BODY)
+                  yield* this .#findInScene (node .getBody (), objects, flags, hierarchy, seen);
 
-                  break;
-               }
-               case X3D .X3DConstants .X3DPrototypeInstance:
-               {
-                  if (flags & this .PROTOTYPE_INSTANCES)
-                     yield* this .#findInScene (node .getBody (), objects, flags, hierarchy, seen);
+               break;
+            }
+            case X3D .X3DConstants .X3DPrototypeInstance:
+            {
+               if (flags & this .PROTOTYPE_INSTANCES)
+                  yield* this .#findInScene (node .getBody (), objects, flags, hierarchy, seen);
 
-                  break;
-               }
-               case X3D .X3DConstants .Inline:
-               {
-                  if (flags & this .INLINE_SCENE)
-                     yield* this .#findInScene (node .getInternalScene (), objects, flags, hierarchy, seen);
+               break;
+            }
+            case X3D .X3DConstants .Inline:
+            {
+               if (flags & this .INLINE_SCENE)
+                  yield* this .#findInScene (node .getInternalScene (), objects, flags, hierarchy, seen);
 
-                  break;
-               }
-               case X3D .X3DConstants .InlineGeometry:
-               {
-                  if (flags & this .INLINE_GEOMETRY_SCENE)
-                     yield* this .#findInScene (node .getInternalScene (), objects, flags, hierarchy, seen);
+               break;
+            }
+            case X3D .X3DConstants .InlineGeometry:
+            {
+               if (flags & this .INLINE_GEOMETRY_SCENE)
+                  yield* this .#findInScene (node .getInternalScene (), objects, flags, hierarchy, seen);
 
-                  break;
-               }
-               default:
-                  break;
+               break;
             }
          }
       }

@@ -39,7 +39,7 @@ test ("X3DScene.find field", async () =>
    const scene = await browser .createX3DFromURL (new X3D .MFString (url .pathToFileURL (path .join (__dirname, "files/Box/Box.x3d"))));
 
    const appearanceNode = scene .rootNodes .at (-1) .children [0] .appearance;
-   const hierarchies    = Array .from (scene .find (appearanceNode .getField ("material")));
+   const hierarchies    = Array .from (scene .find (appearanceNode .getValue () .getField ("material")));
 
    expect (hierarchies) .toHaveLength (1);
    expect (hierarchies [0]) .toBeInstanceOf (Array);
