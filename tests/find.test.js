@@ -81,3 +81,18 @@ Transform { }
    expect (hierarchies [0] [2]) .toBe (3);
    expect (hierarchies [0] [3]) .toBe (scene .rootNodes .at (-1));
 });
+
+test ("clones", async () =>
+{
+   const scene = await browser .createX3DFromString (`
+DEF G Group {
+}
+USE G
+   `);
+
+   expect (scene .rootNodes) .toHaveLength (2);
+
+   const hierarchies = Array .from (scene .find (scene .rootNodes .at (-1), Traverse .ROOT_NODES | Traverse .CLONED_NODES));
+
+   expect (hierarchies) .toHaveLength (2);
+});

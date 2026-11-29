@@ -17,7 +17,8 @@ declare class Traverse
    static readonly PROTOTYPE_INSTANCES: number;
    static readonly INLINE_SCENE: number;
    static readonly INLINE_GEOMETRY_SCENE: number;
-   static readonly ALL: number;
+   static readonly VISIBLE_NODES: number;
+   static readonly CLONED_NODES: number;
 
    /**
     * Traverse object and return all nodes.
