@@ -240,12 +240,12 @@ class Traverse
 
       switch (true)
       {
-         case object instanceof X3D .X3DExecutionContext:
+         case parent instanceof X3D .X3DExecutionContext:
             return this .#findInScene (parent, objects, flags, hierarchy, seen);
-         case object instanceof X3D .MFNode:
-         case object instanceof X3D .SFNode:
+         case parent instanceof X3D .MFNode:
+         case parent instanceof X3D .SFNode:
             return this .#findInFields ([parent], objects, flags, hierarchy, seen);
-         case object instanceof X3D .X3DBaseNode:
+         case parent instanceof X3D .X3DBaseNode:
             return this .#findInNode (parent, objects, flags, hierarchy, seen);
       }
    }
