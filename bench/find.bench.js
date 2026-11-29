@@ -17,7 +17,7 @@ test ("find", async ({ bench }) =>
    await bench ("find", () =>
    {
       for (const hierarchy of scene .find (node))
-         ;
+         break;
    })
   .run ();
 });

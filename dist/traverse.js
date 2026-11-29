@@ -58,6 +58,7 @@ class Traverse
    static PROTOTYPE_INSTANCES           = flags <<= 1;
    static INLINE_SCENE                  = flags <<= 1;
    static INLINE_GEOMETRY_SCENE         = flags <<= 1;
+   static CLONES                        = flags <<= 1;
    static ALL                           = (flags << 1) - 1;
 
    static traverse (object, flags = this .NONE)
@@ -182,6 +183,9 @@ class Traverse
       yield node instanceof X3D .X3DNode
          ? X3D .SFNodeCache .get (node)
          : node;
+
+      if (flags & this .CLONES)
+         seen .delete (node);
    }
 
    static *#traverseFields (fields, flags, seen)
@@ -402,6 +406,9 @@ class Traverse
       }
 
       hierarchy .pop ();
+
+      if (flags & this .CLONES)
+         seen .delete (node);
    }
 
    static *#findInFields (fields, objects, flags, hierarchy, seen)
