@@ -19,7 +19,9 @@
     "prerelease": "npm run dist",
     "release": "node build/release.js",
     "pretest": "npm run dist",
-    "test": "vitest"
+    "test": "vitest",
+    "prebench": "npm run dist",
+    "bench": "vitest bench"
   },
   "repository": {
     "type": "git",

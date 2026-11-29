@@ -361,7 +361,6 @@ class Traverse
       }
 
       hierarchy .pop ();
-      seen .delete (node);
    }
 
    static *#findInFields (fields, objects, flags, hierarchy, seen)
