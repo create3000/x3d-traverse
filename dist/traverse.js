@@ -482,7 +482,7 @@ class Traverse
       }
    }
 
-   getVisibleFields (node)
+   static getVisibleFields (node)
    {
       const
          fields = [ ],
