@@ -114,7 +114,7 @@ USE G
 
    expect (hierarchies) .toHaveLength (3);
 
-   const hierarchies2 = Array .from (scene .rootNodes [1] .find (scene .rootNodes .at (-1), Traverse .ROOT_NODES | Traverse .VISIBLE_NODES | Traverse .CLONED_NODES));
+   const hierarchies2 = Array .from (Traverse .find (scene .rootNodes [1], scene .rootNodes .at (-1), Traverse .ROOT_NODES | Traverse .VISIBLE_NODES | Traverse .CLONED_NODES));
 
    expect (hierarchies2) .toHaveLength (1);
 });
