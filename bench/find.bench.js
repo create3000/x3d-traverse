@@ -16,7 +16,7 @@ test ("find", async ({ bench }) =>
 
    await bench ("find", () =>
    {
-      for (const hierarchy of scene .find (node))
+      for (const hierarchy of scene .find (node, Traverse .VISIBLE_NODES | Traverse .CLONED_NODES))
          break;
    })
   .run ();

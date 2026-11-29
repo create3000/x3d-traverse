@@ -17,6 +17,7 @@ class Traverse
    static PROTOTYPE_INSTANCES           = flags <<= 1;
    static INLINE_SCENE                  = flags <<= 1;
    static INLINE_GEOMETRY_SCENE         = flags <<= 1;
+   static VISIBLE_NODES                 = flags <<= 1;
    static CLONED_NODES                  = flags <<= 1;
 
    static traverse (object, flags = this .NONE)
@@ -85,8 +86,15 @@ class Traverse
 
       if (!(node instanceof X3D .X3DImportedNodeInstance) || flags & this .IMPORTED_NODE_INSTANCES)
       {
-         yield* this .#traverseFields (node .getUserDefinedFields (), flags, seen);
-         yield* this .#traverseFields (node .getPredefinedFields (),  flags, seen);
+         if (flags & this .VISIBLE_NODES)
+         {
+            yield* this .#traverseFields (this .getVisibleFields (node), flags, seen);
+         }
+         else
+         {
+            yield* this .#traverseFields (node .getUserDefinedFields (), flags, seen);
+            yield* this .#traverseFields (node .getPredefinedFields (),  flags, seen);
+         }
       }
 
       switch (node .getType () .at (-1))
@@ -318,8 +326,15 @@ class Traverse
          {
             if (!(node instanceof X3D .X3DImportedNodeInstance) || flags & this .IMPORTED_NODE_INSTANCES)
             {
-               yield* this .#findInFields (node .getUserDefinedFields (), objects, flags, hierarchy, seen);
-               yield* this .#findInFields (node .getPredefinedFields (),  objects, flags, hierarchy, seen);
+               if (flags & this .VISIBLE_NODES)
+               {
+                  yield* this .#findInFields (this .getVisibleFields (node), objects, flags, hierarchy, seen);
+               }
+               else
+               {
+                  yield* this .#findInFields (node .getUserDefinedFields (), objects, flags, hierarchy, seen);
+                  yield* this .#findInFields (node .getPredefinedFields (),  objects, flags, hierarchy, seen);
+               }
             }
          }
 
@@ -424,6 +439,45 @@ class Traverse
                break;
          }
       }
+   }
+
+   getVisibleFields (node)
+   {
+      const
+         fields = [ ],
+         type   = node .getType ();
+
+      for (let t = type .length - 1; t >= 0; -- t)
+      {
+         switch (type [t])
+         {
+            case X3D .X3DConstants .LayerSet:
+               fields .push (node ._layers);
+               break;
+            case X3D .X3DConstants .GeoLOD:
+            case X3D .X3DConstants .Layer:
+            case X3D .X3DConstants .StaticGroup:
+            case X3D .X3DConstants .X3DGroupingNode:
+               fields .push (node ._children);
+               break;
+            case X3D .X3DConstants .HAnimHumanoid:
+               fields .push (node ._skeleton, node ._skin);
+               break;
+            case X3D .X3DConstants .CollidableOffset:
+               fields .push (node ._collidable);
+               break;
+            case X3D .X3DConstants .CollidableShape:
+            case X3D .X3DConstants .CADFace:
+               fields .push (node ._shape);
+               break;
+            default:
+               continue;
+         }
+
+         break;
+      }
+
+      return fields;
    }
 }
 
