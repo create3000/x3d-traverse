@@ -102,6 +102,8 @@ There is a method `find` on some classes listed here:
 
 * `X3DScene.prototype.find`
 * `X3DExecutionContext.prototype.find`
+* `MFNode.prototype.find`
+* `SFNode.prototype.find`
 
 ### find (object: FindObjects | Array \<FindObjects\>, flags?: number): Iterable \<Array \<FoundObjects\>\>
 
@@ -121,9 +123,9 @@ The *flags* parameter is a number `or`ed, for instance like this: `Traverse .ROO
 
 The array of found objects contains a list with the `X3DExecutionContext`, the `X3DField` name, maybe the index in the `X3DArrayField`, the `SFNode`, and then everything repeats with the X3DField name.
 
-### Traverse.find (scene: X3DScene, object: FindObjects | Array \<FindObjects\>, flags?: number): Iterable \<Array \<FoundObjects\>\>
+### Traverse.find (parent: X3DExecutionContext | MFNode | SFNode, object: FindObjects | Array \<FindObjects\>, flags?: number): Iterable \<Array \<FoundObjects\>\>
 
-There is also a method `Traverse.find` with an additional first argument `scene`, which can be of type:
+There is also a method `Traverse.find` with an additional first argument `parent`, which can be of type:
 
 * `X3DScene`
 * `X3DExecutionContext`

@@ -244,9 +244,9 @@ class Traverse
             return this .#findInScene (parent, objects, flags, hierarchy, seen);
          case object instanceof X3D .MFNode:
          case object instanceof X3D .SFNode:
-            return this .#findInFields ([object], objects, flags, hierarchy, seen);
+            return this .#findInFields ([parent], objects, flags, hierarchy, seen);
          case object instanceof X3D .X3DBaseNode:
-            return this .#findInNode (object, objects, flags, hierarchy, seen);
+            return this .#findInNode (parent, objects, flags, hierarchy, seen);
       }
    }
 
