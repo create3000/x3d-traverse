@@ -127,6 +127,8 @@ There is also a method `Traverse.find` with an additional first argument `scene`
 
 * `X3DScene`
 * `X3DExecutionContext`
+* `MFNode`
+* `SFNode`
 
 ## See Also
 

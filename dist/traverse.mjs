@@ -180,7 +180,7 @@ class Traverse
       }
    }
 
-   static find (scene, object, flags = this .NONE)
+   static find (parent, object, flags = this .NONE)
    {
       const
          hierarchy = [ ],
@@ -197,7 +197,16 @@ class Traverse
          return object;
       }));
 
-      return this .#findInScene (scene, objects, flags, hierarchy, seen);
+      switch (true)
+      {
+         case object instanceof X3D .X3DExecutionContext:
+            return this .#findInScene (parent, objects, flags, hierarchy, seen);
+         case object instanceof X3D .MFNode:
+         case object instanceof X3D .SFNode:
+            return this .#findInFields ([object], objects, flags, hierarchy, seen);
+         case object instanceof X3D .X3DBaseNode:
+            return this .#findInNode (object, objects, flags, hierarchy, seen);
+      }
    }
 
    static *#findInScene (executionContext, objects, flags, hierarchy, seen)
@@ -526,6 +535,16 @@ X3D .MFNode .prototype .traverse = function (flags)
 // Add find to classes.
 
 X3D .X3DExecutionContext .prototype .find = function (objects, flags = Traverse .ROOT_NODES)
+{
+   return Traverse .find (this, objects, flags);
+};
+
+X3D .SFNode .prototype .find = function (objects, flags)
+{
+   return Traverse .find (this, objects, flags);
+};
+
+X3D .MFNode .prototype .find = function (objects, flags)
 {
    return Traverse .find (this, objects, flags);
 };
