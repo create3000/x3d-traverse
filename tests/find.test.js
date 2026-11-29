@@ -96,3 +96,18 @@ USE G
 
    expect (hierarchies) .toHaveLength (2);
 });
+
+test ("visible", async () =>
+{
+   const scene = await browser .createX3DFromString (`
+DEF G Group {
+}
+USE G
+   `);
+
+   expect (scene .rootNodes) .toHaveLength (2);
+
+   const hierarchies = Array .from (scene .find (scene .rootNodes .at (-1), Traverse .ROOT_NODES | Traverse .VISIBLE_NODES | Traverse .CLONED_NODES));
+
+   expect (hierarchies) .toHaveLength (2);
+});
