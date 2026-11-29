@@ -50,8 +50,7 @@ for (const node of scene .rootNodes .traverse ())
 * `Traverse.PROTOTYPE_INSTANCES`
 * `Traverse.INLINE_SCENE`
 * `Traverse.INLINE_GEOMETRY_SCENE`
-* `Traverse.CLONES`
-* `Traverse.ALL`
+* `Traverse.CLONED_NODES`
 
 ## Traverse
 
