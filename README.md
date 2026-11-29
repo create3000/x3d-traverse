@@ -102,7 +102,6 @@ There is a method `find` on some classes listed here:
 
 * `X3DScene.prototype.find`
 * `X3DExecutionContext.prototype.find`
-* `MFNode.prototype.find`
 * `SFNode.prototype.find`
 
 ### find (object: FindObjects | Array \<FindObjects\>, flags?: number): Iterable \<Array \<FoundObjects\>\>

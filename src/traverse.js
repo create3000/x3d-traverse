@@ -544,7 +544,7 @@ X3D .SFNode .prototype .find = function (objects, flags)
    return Traverse .find (this, objects, flags);
 };
 
-X3D .MFNode .prototype .find = function (objects, flags)
+X3D .X3DBaseNode .prototype .find = function (objects, flags)
 {
    return Traverse .find (this, objects, flags);
 };
