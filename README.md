@@ -128,8 +128,6 @@ There is also a method `Traverse.find` with an additional first argument `parent
 
 * `X3DScene`
 * `X3DExecutionContext`
-* `MFNode`
-* `SFNode`
 
 ## See Also
 

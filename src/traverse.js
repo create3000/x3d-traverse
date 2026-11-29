@@ -539,14 +539,4 @@ X3D .X3DExecutionContext .prototype .find = function (objects, flags = Traverse 
    return Traverse .find (this, objects, flags);
 };
 
-X3D .SFNode .prototype .find = function (objects, flags)
-{
-   return Traverse .find (this, objects, flags);
-};
-
-X3D .X3DBaseNode .prototype .find = function (objects, flags)
-{
-   return Traverse .find (this, objects, flags);
-};
-
 export default Traverse;
