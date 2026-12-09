@@ -479,6 +479,9 @@ class Traverse
             case X3D .X3DConstants .CADFace:
                fields .push (node ._shape);
                break;
+            case X3D .X3DConstants .X3DShapeNode:
+               fields .push (node ._geometry);
+               break;
             default:
                continue;
          }
